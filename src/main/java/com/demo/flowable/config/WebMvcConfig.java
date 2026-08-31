@@ -52,8 +52,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
     /** 认证过滤器：解析用户绑定 ScopedValue；未认证直接返回统一 401 */
     @Bean
     public FilterRegistrationBean<AuthFilter> authFilterRegistration() {
-        FilterRegistrationBean<AuthFilter> reg = new FilterRegistrationBean<>(
-                new AuthFilter(jwtUtil, objectMapper, authEnabled));
+        FilterRegistrationBean<AuthFilter> reg = new FilterRegistrationBean<>(new AuthFilter(jwtUtil, objectMapper, authEnabled));
         reg.setOrder(Ordered.HIGHEST_PRECEDENCE + 1);
         reg.addUrlPatterns("/*");
         return reg;
