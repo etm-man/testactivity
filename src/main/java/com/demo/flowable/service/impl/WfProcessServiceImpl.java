@@ -183,9 +183,9 @@ public class WfProcessServiceImpl implements WfProcessService {
             } else {
                 node.setSignType("countersign");
             }
-            // 集合变量名（会签发起时前端需注入用户列表）
-            if (mi.getCollection() != null) {
-                node.setCollectionVar(mi.getCollection().replace("${", "").replace("}", "").trim());
+            // 集合变量名（会签发起时前端需注入用户列表）。Flowable 8 存于 inputDataItem
+            if (mi.getInputDataItem() != null) {
+                node.setCollectionVar(mi.getInputDataItem().replace("${", "").replace("}", "").trim());
             }
             // 会签用户列表（自定义 app:signUsers 属性，逗号分隔）
             String signUsers = readNodeAttr(ut, "signUsers", "value");
