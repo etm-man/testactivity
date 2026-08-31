@@ -1,0 +1,71 @@
+server:
+  port: 9999
+
+spring:
+  application:
+    name: flowable-system
+  profiles:
+    active: dev
+  # 启用虚拟线程：Tomcat 请求处理改用虚拟线程（ScopedValue 随虚拟线程自动传播）
+  threads:
+    virtual:
+      enabled: true
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+# Flowable 流程引擎
+flowable:
+  # 自动建表/更新表结构（生产建议关闭，改用 SQL 脚本）
+  database-schema-update: true
+  # 启用异步执行器（定时器、异步任务）
+  async-executor-activate: true
+  # 历史级别：audit 记录流程实例与任务级历史
+  history-level: audit
+  # 启动时自动部署 classpath:/processes/ 下的流程定义
+  check-process-definitions: true
+
+# MyBatis-Plus
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# JWT 配置
+jwt:
+  # 生产环境务必通过环境变量覆盖
+  secret: ${JWT_SECRET:flowable-system-demo-secret-key-please-change-in-prod-0123456789}
+  expire-minutes: 720
+  header: Authorization
+  token-prefix: "Bearer "
+
+# 系统常量
+app:
+  # 是否开启强制鉴权：true 时 /api/** 除登录外均需有效 JWT（AuthFilter 直接返回 401）
+  # 置为 false 可退回 demo 模式（X-User-Id 头模拟当前用户）
+  auth-enabled: true
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+# SpringDoc
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html

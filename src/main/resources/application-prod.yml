@@ -1,0 +1,20 @@
+# 生产环境示例（MySQL）
+# 启动：java -jar flowable-system.jar --spring.profiles.active=prod
+# 建表脚本见 docs/mysql.sql（业务表），Flowable 表首次可用 database-schema-update:true 生成
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_DB:flowable}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root}
+  sql:
+    init:
+      mode: never
+
+flowable:
+  database-schema-update: false
+
+logging:
+  level:
+    com.demo.flowable: info
+    org.flowable: warn

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xmlns:flowable="http://flowable.org/bpmn"
+             xmlns:app="http://demo.flowable/form"
+             xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+             xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC"
+             xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI"
+             targetNamespace="http://www.flowable.org/processdef">
+
+    <process id="leaveProcess" name="请假审批流程" isExecutable="true">
+
+        <startEvent id="start" name="开始">
+            <extensionElements>
+                <app:formField id="days" name="请假天数" type="number" required="true"/>
+                <app:formField id="reason" name="请假原因" type="string" required="true"/>
+            </extensionElements>
+        </startEvent>
+
+        <userTask id="apply" name="发起申请" flowable:assignee="${initiator}"/>
+        <userTask id="deptManagerApprove" name="部门经理审批" flowable:candidateGroups="manager"/>
+        <userTask id="hrApprove" name="人事审批" flowable:candidateGroups="hr"/>
+
+        <endEvent id="end" name="结束">
+            <extensionElements>
+                <flowable:executionListener event="end" delegateExpression="${leaveEndListener}"/>
+            </extensionElements>
+        </endEvent>
+
+        <sequenceFlow id="flow1" sourceRef="start" targetRef="apply"/>
+        <sequenceFlow id="flow2" sourceRef="apply" targetRef="deptManagerApprove"/>
+        <sequenceFlow id="flow3" sourceRef="deptManagerApprove" targetRef="hrApprove"/>
+        <sequenceFlow id="flow4" sourceRef="hrApprove" targetRef="end"/>
+
+    </process>
+
+    <bpmndi:BPMNDiagram id="BPMNDiagram_leaveProcess">
+        <bpmndi:BPMNPlane id="BPMNPlane_leaveProcess" bpmnElement="leaveProcess">
+            <bpmndi:BPMNShape id="BPMNShape_start" bpmnElement="start">
+                <omgdc:Bounds x="60" y="110" width="36" height="36"/>
+            </bpmndi:BPMNShape>
+            <bpmndi:BPMNShape id="BPMNShape_apply" bpmnElement="apply">
+                <omgdc:Bounds x="150" y="90" width="100" height="80"/>
+            </bpmndi:BPMNShape>
+            <bpmndi:BPMNShape id="BPMNShape_deptManagerApprove" bpmnElement="deptManagerApprove">
+                <omgdc:Bounds x="310" y="90" width="100" height="80"/>
+            </bpmndi:BPMNShape>
+            <bpmndi:BPMNShape id="BPMNShape_hrApprove" bpmnElement="hrApprove">
+                <omgdc:Bounds x="470" y="90" width="100" height="80"/>
+            </bpmndi:BPMNShape>
+            <bpmndi:BPMNShape id="BPMNShape_end" bpmnElement="end">
+                <omgdc:Bounds x="630" y="110" width="36" height="36"/>
+            </bpmndi:BPMNShape>
+            <bpmndi:BPMNEdge id="BPMNEdge_flow1" bpmnElement="flow1">
+                <omgdi:waypoint x="96" y="128"/>
+                <omgdi:waypoint x="150" y="128"/>
+            </bpmndi:BPMNEdge>
+            <bpmndi:BPMNEdge id="BPMNEdge_flow2" bpmnElement="flow2">
+                <omgdi:waypoint x="250" y="128"/>
+                <omgdi:waypoint x="310" y="128"/>
+            </bpmndi:BPMNEdge>
+            <bpmndi:BPMNEdge id="BPMNEdge_flow3" bpmnElement="flow3">
+                <omgdi:waypoint x="410" y="128"/>
+                <omgdi:waypoint x="470" y="128"/>
+            </bpmndi:BPMNEdge>
+            <bpmndi:BPMNEdge id="BPMNEdge_flow4" bpmnElement="flow4">
+                <omgdi:waypoint x="570" y="128"/>
+                <omgdi:waypoint x="630" y="128"/>
+            </bpmndi:BPMNEdge>
+        </bpmndi:BPMNPlane>
+    </bpmndi:BPMNDiagram>
+</definitions>
